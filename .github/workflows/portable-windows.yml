@@ -1,0 +1,33 @@
+name: 8PM Windows portable candidate
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the pinned UI-format library
+        run: git submodule update --init external/wuj5
+      - name: Install packaging tool
+        run: python -m pip install pyinstaller==6.16.0
+      - name: Run portable layout tests
+        run: python -m unittest discover -s tests -v
+      - name: Download the unchanged upstream mod-only payload
+        run: curl.exe --fail --location --retry 3 --output upstream.zip https://github.com/therenow9/mkwii-8p-splitscreen/releases/download/v1.2.1/mkwii-8p-splitscreen-1.2.1.zip
+      - name: Package and verify native setup
+        run: python tools/package_portable.py --upstream upstream.zip --output build/8pm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 8PM-Mario-Kart-Wii-0.1.0-Windows-candidate
+          path: |
+            build/8pm/*.zip
+            build/8pm/*.sha256
+          if-no-files-found: error
