@@ -1,4 +1,4 @@
-8PM MARIO KART WII - v0.1.0 PORTABLE CANDIDATE
+8PM MARIO KART WII - v0.9.0-beta PORTABLE EDITION
 Windows 64-bit / WiiCompiled only
 
 This is an installation-focused fork of therenow9's MKWii 8P Splitscreen
@@ -40,7 +40,7 @@ copies; remove them only after confirming the updated game works.
 If a stage fails, its s-* directory is left for diagnostics, not used by
 launch. Do not delete a previous edition until you are satisfied.
 
-This candidate has automated path and packaging checks but still needs
+This beta has automated path and packaging checks but still needs
 a complete install and gameplay/relocation test using your own disc.
 No copyrighted game assets are included or downloaded.
 

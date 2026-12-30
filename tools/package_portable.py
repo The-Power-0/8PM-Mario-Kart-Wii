@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM_SHA = "bbd9a20f5db9f121e8385594fb0a32d3459427bc1941ace042d643027f1cd7d9"
 UPSTREAM_COMMIT = "28a4e60a95c4f3206dc0cd691423552298efdf15"
 UPSTREAM_ASSET = "https://github.com/therenow9/mkwii-8p-splitscreen/releases/download/v1.2.1/mkwii-8p-splitscreen-1.2.1.zip"
-VERSION = "0.1.0"
+VERSION = "0.9.0-beta"
 NAME = "8PM Mario Kart Wii"
 ARCHIVE = f"8PM-Mario-Kart-Wii-{VERSION}-Windows.zip"
 

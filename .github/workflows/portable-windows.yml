@@ -1,4 +1,4 @@
-name: 8PM Windows portable candidate
+name: 8PM Windows portable build
 on:
   push:
     branches: [main]
@@ -26,8 +26,36 @@ jobs:
         run: python tools/package_portable.py --upstream upstream.zip --output build/8pm
       - uses: actions/upload-artifact@v4
         with:
-          name: 8PM-Mario-Kart-Wii-0.1.0-Windows-candidate
+          name: 8PM-Mario-Kart-Wii-0.9.0-beta-Windows
           path: |
             build/8pm/*.zip
             build/8pm/*.sha256
           if-no-files-found: error
+
+  publish-beta:
+    needs: package
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[publish v0.9.0-beta]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: 8PM-Mario-Kart-Wii-0.9.0-beta-Windows
+          path: release
+      - name: Verify archive checksum
+        working-directory: release
+        run: sha256sum --check 8PM-Mario-Kart-Wii-0.9.0-beta-Windows.zip.sha256
+      - name: Publish 0.9.0-beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.9.0-beta \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "8PM Mario Kart Wii 0.9.0-beta — Portable Edition" \
+            --prerelease \
+            --notes-file tools/release_docs/0.9.0-beta.md \
+            release/8PM-Mario-Kart-Wii-0.9.0-beta-Windows.zip \
+            release/8PM-Mario-Kart-Wii-0.9.0-beta-Windows.zip.sha256

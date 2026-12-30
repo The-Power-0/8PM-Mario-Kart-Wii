@@ -4,7 +4,7 @@
 
 Portable, Windows-native recompilation setup for the GPLv3 [MKWii 8P Splitscreen](https://github.com/therenow9/mkwii-8p-splitscreen) mod. Built for local sessions with up to eight players. **WiiCompiled only**; Dolphin and real Wii support remain in upstream development source, but are not shipped as player-facing targets.
 
-## Portable Edition — v0.1.0 candidate
+## Portable Edition — v0.9.0-beta
 
 - Standalone native launcher, no installed emulator.
 - Separate original-game and optional offline Retro Rewind editions.
@@ -17,7 +17,7 @@ The original mod supports PAL, USA and Japanese disc images (RMCP01, RMCE01, RMC
 
 ## Installation
 
-Download the Windows candidate from a successful [Actions build](https://github.com/The-Power-0/8PM-Mario-Kart-Wii/actions). Extract the archive, run **8PM Mario Kart Wii Setup.exe**, select your disc and a new empty install folder. To update, select the same installation folder; the stored disc is reused. Keep its contents together.
+Download the Windows setup archive from [v0.9.0-beta](https://github.com/The-Power-0/8PM-Mario-Kart-Wii/releases/tag/v0.9.0-beta). Extract the archive, run **8PM Mario Kart Wii Setup.exe**, select your disc and a new empty install folder. To update, select the same installation folder; the stored disc is reused. Keep its contents together.
 
     8PM Mario Kart Wii/
       8PM Mario Kart Wii.exe
